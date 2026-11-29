@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Bug, CalendarClock, CalendarDays, ChevronRight, Database, GraduationCap, School, ShieldCheck, UserX, Users, type LucideIcon } from "lucide-react";
+import { Bell, Bug, CalendarClock, CalendarDays, ChevronRight, Database, GraduationCap, School, ShieldCheck, UserX, Users, type LucideIcon } from "lucide-react";
 import { ADMIN_ROLES } from "@/lib/auth/roles";
 import { requireRole } from "@/lib/auth/session";
 import { Field, Input, Textarea } from "@/components/ui/field";
@@ -20,6 +20,7 @@ const GROUPS: { title: string; desc: string; links: SettingLink[] }[] = [
     links: [
       { href: "/settings/academic-year", title: "Tahun ajaran", desc: "Buat, ubah, aktifkan, dan arsipkan tahun ajaran, termasuk awal semester Genap.", icon: GraduationCap },
       { href: "/settings/school-calendar", title: "Kalender sekolah", desc: "Hari libur, hari sekolah tambahan, dan kegiatan khusus.", icon: CalendarDays },
+      { href: "/settings/reminders", title: "Pengingat absensi", desc: "Email dan notifikasi HP untuk wali murid dan wali kelas yang absensinya belum tercatat.", icon: Bell, superOnly: true },
       { href: "/settings/attendance", title: "Aturan absensi", desc: "Jam masuk, batas terlambat, penutupan, hari sekolah, dan cara pencatatan QR.", icon: CalendarClock },
     ],
   },

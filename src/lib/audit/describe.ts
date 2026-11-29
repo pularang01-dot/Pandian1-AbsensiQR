@@ -69,7 +69,7 @@ const VALUE: Record<string, string> = {
 };
 const SETTING_LABEL: Record<string, string> = {
   "school.name": "Nama sekolah", "school.address": "Alamat sekolah", "school.phone": "Telepon sekolah", "school.timezone": "Zona waktu sekolah",
-  "attendance.start_time": "Jam mulai absensi", "attendance.late_after": "Batas jam terlambat", "attendance.go_live_date": "Tanggal mulai dipakai", "attendance.qr_auto_record": "Catat QR tanpa konfirmasi (mode cepat)", "attendance.close_time": "Jam penutupan absensi",
+  "attendance.start_time": "Jam mulai absensi", "attendance.late_after": "Batas jam terlambat", "attendance.go_live_date": "Tanggal mulai dipakai", "attendance.qr_auto_record": "Catat QR tanpa konfirmasi (mode cepat)", "attendance.close_time": "Jam penutupan absensi", "reminders.enabled": "Pengingat absensi aktif", "reminders.auto": "Pengingat otomatis harian", "reminders.email": "Pengingat lewat email", "reminders.push": "Pengingat lewat notifikasi HP", "reminders.to_parents": "Pengingat ke wali murid", "reminders.to_teachers": "Pengingat ke wali kelas", "reminders.message_mode": "Mode isi pesan pengingat", "reminders.parent_title": "Judul pengingat wali murid", "reminders.parent_body": "Pesan pengingat wali murid", "reminders.teacher_title": "Judul pengingat wali kelas", "reminders.teacher_body": "Pesan pengingat wali kelas",
   "attendance.school_days": "Hari sekolah", "hygiene.orphan_parent_days": "Batas hari akun orang tua tanpa anak aktif",
   "hygiene.stale_account_days": "Batas hari akun tidak dipakai", "permission.document_required_for_sick_days": "Sakit yang wajib dilengkapi surat (hari)",
 };

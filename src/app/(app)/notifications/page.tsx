@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState } from "@/components/ui/states";
 import { Pagination, PAGE_SIZE, parsePage } from "@/components/ui/pagination";
 import { formatTanggal } from "@/lib/utils";
+import { PushToggle } from "@/components/notifications/push-toggle";
 import { MarkAllRead } from "./mark-read";
 
 export const metadata: Metadata = { title: "Notifikasi" };
@@ -25,7 +26,8 @@ export default async function NotificationsPage({ searchParams }: { searchParams
 
   return (
     <>
-      <PageHeader title="Notifikasi" description="Pemberitahuan internal sistem. Tidak memerlukan layanan pesan eksternal." actions={unread ? <MarkAllRead /> : undefined} />
+      <PageHeader title="Notifikasi" description="Pemberitahuan dari sistem, termasuk pengingat absensi." actions={unread ? <MarkAllRead /> : undefined} />
+      <PushToggle publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null} />
       <div className="card">
         {(data ?? []).length === 0 ? (
           <EmptyState title="Belum ada notifikasi" description="Pemberitahuan tentang pengajuan, persetujuan, dan koreksi akan muncul di sini." />
