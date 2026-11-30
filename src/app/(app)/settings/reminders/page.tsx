@@ -136,24 +136,33 @@ export default async function RemindersPage() {
         </SimpleForm>
       </section>
 
-      <section className="card p-5 sm:p-6">
-        <h2 className="mb-3 text-base font-semibold">Riwayat pengiriman</h2>
-        {runs.length === 0 ? <p className="text-sm text-ink-muted">Belum ada pengiriman.</p> : (
-          <ul className="divide-y divide-line rounded-lg border border-line">
+      <details className="card group">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 sm:px-6">
+          <span className="min-w-0">
+            <span className="block text-base font-semibold">Riwayat pengiriman</span>
+            <span className="mt-0.5 block truncate text-sm text-ink-muted">
+              {runs.length === 0 ? "Belum ada pengiriman." : `Terakhir: ${formatTanggal(runs[0].created_at, "d MMM yyyy, HH:mm")} (${runs[0].trigger === "auto" ? "otomatis" : "manual"})`}
+            </span>
+          </span>
+          {runs.length > 0 && <span className="shrink-0 text-sm font-medium text-brand group-open:hidden">Lihat</span>}
+          {runs.length > 0 && <span className="hidden shrink-0 text-sm font-medium text-brand group-open:inline">Tutup</span>}
+        </summary>
+        {runs.length > 0 && (
+          <ul className="max-h-72 divide-y divide-line overflow-y-auto border-t border-line">
             {runs.map((r) => (
-              <li key={r.id} className="px-4 py-3 text-sm">
-                <p className="tabular font-medium">{formatTanggal(r.created_at, "d MMM yyyy, HH:mm")} <span className="font-normal text-ink-muted">| {r.trigger === "auto" ? "Otomatis" : "Manual"}{r.scope_note ? `, ${r.scope_note}` : ""}</span></p>
+              <li key={r.id} className="px-5 py-2.5 text-xs sm:px-6">
+                <p className="tabular font-medium">{formatTanggal(r.created_at, "d MMM, HH:mm")} <span className="font-normal text-ink-muted">| {r.trigger === "auto" ? "Otomatis" : "Manual"}{r.scope_note ? `, ${r.scope_note}` : ""}</span></p>
                 <p className="mt-0.5 text-ink-muted">
                   {r.result.skippedReason
                     ? r.result.skippedReason
-                    : `${r.result.recipients?.parents ?? 0} wali murid, ${r.result.recipients?.teachers ?? 0} wali kelas | dalam aplikasi ${r.result.inapp ?? 0} | email ${r.result.email?.sent ?? 0} terkirim${r.result.email?.failed ? `, ${r.result.email.failed} gagal` : ""} | push ${r.result.push?.sent ?? 0} terkirim${r.result.push?.failed ? `, ${r.result.push.failed} gagal` : ""}${r.result.push?.noDevice ? `, ${r.result.push.noDevice} belum mengaktifkan` : ""}`}
+                    : `${r.result.recipients?.parents ?? 0} wali murid, ${r.result.recipients?.teachers ?? 0} wali kelas | aplikasi ${r.result.inapp ?? 0} | email ${r.result.email?.sent ?? 0}${r.result.email?.failed ? ` (${r.result.email.failed} gagal)` : ""} | push ${r.result.push?.sent ?? 0}${r.result.push?.noDevice ? ` (${r.result.push.noDevice} belum aktif)` : ""}`}
                 </p>
-                {r.result.errorSamples && r.result.errorSamples.length > 0 && <p className="mt-1 break-words text-xs text-danger">Penyebab: {r.result.errorSamples.join(" | ")}</p>}
+                {r.result.errorSamples && r.result.errorSamples.length > 0 && <p className="mt-0.5 line-clamp-2 break-words text-danger">Penyebab: {r.result.errorSamples.join(" | ")}</p>}
               </li>
             ))}
           </ul>
         )}
-      </section>
+      </details>
     </div>
   );
 }
