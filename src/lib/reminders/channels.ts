@@ -17,7 +17,8 @@ let transport: Transport | null = null;
 
 async function mailer(): Promise<Transport> {
   if (transport) return transport;
-  const nodemailer = await import("nodemailer");
+  const mod = (await import("nodemailer")) as unknown as { default?: typeof import("nodemailer") } & typeof import("nodemailer");
+  const nodemailer = mod.default ?? mod;
   const port = Number(process.env.SMTP_PORT ?? 465);
   transport = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
@@ -46,7 +47,9 @@ let vapidReady = false;
 
 /** Mengembalikan "gone" bila langganan sudah tidak berlaku (harus dihapus). */
 export async function sendPush(sub: Sub, title: string, body: string, url: string): Promise<"sent" | "gone"> {
-  const webpush = (await import("web-push")).default;
+  // web-push adalah paket CommonJS: bergantung pada pembungkus, modulnya ada di .default atau langsung di objek impor.
+  const mod = (await import("web-push")) as unknown as { default?: typeof import("web-push") } & typeof import("web-push");
+  const webpush = mod.default ?? mod;
   if (!vapidReady) {
     webpush.setVapidDetails(process.env.VAPID_SUBJECT as string, process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY as string, process.env.VAPID_PRIVATE_KEY as string);
     vapidReady = true;

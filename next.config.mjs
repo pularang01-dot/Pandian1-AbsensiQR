@@ -2,6 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Paket CommonJS untuk pengingat dimuat apa adanya oleh Node, tidak digabung ke bundel.
+  serverExternalPackages: ["web-push", "nodemailer"],
   async headers() {
     return [
       {
