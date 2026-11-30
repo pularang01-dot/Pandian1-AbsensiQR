@@ -34,7 +34,7 @@ function Status({ ok, label, detail }: { ok: boolean; label: string; detail: str
   );
 }
 
-type Run = { id: string; created_at: string; trigger: string; audience: string; scope_note: string | null; result: { skippedReason?: string; recipients?: { parents: number; teachers: number }; inapp?: number; email?: { sent: number; failed: number }; push?: { sent: number; failed: number } } };
+type Run = { id: string; created_at: string; trigger: string; audience: string; scope_note: string | null; result: { skippedReason?: string; recipients?: { parents: number; teachers: number }; inapp?: number; email?: { sent: number; failed: number; noAddress?: number }; push?: { sent: number; failed: number; noDevice?: number }; errorSamples?: string[] } };
 
 export default async function RemindersPage() {
   await requireRole(["super_admin"]);
@@ -74,7 +74,7 @@ export default async function RemindersPage() {
           <fieldset className="space-y-3 rounded-lg border border-line p-4">
             <legend className="px-1 text-sm font-medium">Saklar</legend>
             <Check name="enabled" label="Pengingat aktif" hint="Saklar utama. Bila dimatikan, tidak ada pengingat yang dikirim, baik otomatis maupun manual." checked={on("reminders.enabled")} />
-            <Check name="auto" label="Kirim otomatis setiap hari sekolah" hint="Berjalan sekitar pukul 09.00 WIB pada hari Senin sampai Sabtu, dan dilewati bila hari itu libur. Setiap penerima hanya dikirimi sekali sehari. Pengiriman manual tetap bisa kapan saja." checked={on("reminders.auto")} />
+            <Check name="auto" label="Kirim otomatis setiap hari sekolah" hint="Berjalan sekitar pukul 09.00 WIB pada hari Senin sampai Jumat, dan dilewati bila hari itu libur. Setiap penerima hanya dikirimi sekali sehari. Pengiriman manual tetap bisa kapan saja." checked={on("reminders.auto")} />
           </fieldset>
           <fieldset className="space-y-3 rounded-lg border border-line p-4">
             <legend className="px-1 text-sm font-medium">Dikirim lewat</legend>
@@ -146,8 +146,9 @@ export default async function RemindersPage() {
                 <p className="mt-0.5 text-ink-muted">
                   {r.result.skippedReason
                     ? r.result.skippedReason
-                    : `${r.result.recipients?.parents ?? 0} wali murid, ${r.result.recipients?.teachers ?? 0} wali kelas | dalam aplikasi ${r.result.inapp ?? 0} | email ${r.result.email?.sent ?? 0} terkirim${r.result.email?.failed ? `, ${r.result.email.failed} gagal` : ""} | push ${r.result.push?.sent ?? 0} terkirim${r.result.push?.failed ? `, ${r.result.push.failed} gagal` : ""}`}
+                    : `${r.result.recipients?.parents ?? 0} wali murid, ${r.result.recipients?.teachers ?? 0} wali kelas | dalam aplikasi ${r.result.inapp ?? 0} | email ${r.result.email?.sent ?? 0} terkirim${r.result.email?.failed ? `, ${r.result.email.failed} gagal` : ""} | push ${r.result.push?.sent ?? 0} terkirim${r.result.push?.failed ? `, ${r.result.push.failed} gagal` : ""}${r.result.push?.noDevice ? `, ${r.result.push.noDevice} belum mengaktifkan` : ""}`}
                 </p>
+                {r.result.errorSamples && r.result.errorSamples.length > 0 && <p className="mt-1 break-words text-xs text-danger">Penyebab: {r.result.errorSamples.join(" | ")}</p>}
               </li>
             ))}
           </ul>

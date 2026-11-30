@@ -22,10 +22,12 @@ export type RunResult = {
   email: { sent: number; failed: number; noAddress: number; off: boolean };
   push: { sent: number; failed: number; noDevice: number; off: boolean };
   alreadySent: number;
+  /** Contoh pesan galat (maks. 3, tanpa duplikat) agar penyebab kegagalan terlihat. */
+  errorSamples: string[];
 };
 
 const EMPTY: RunResult = {
-  ok: true, unrecordedStudents: 0, recipients: { parents: 0, teachers: 0 }, inapp: 0, alreadySent: 0,
+  ok: true, unrecordedStudents: 0, recipients: { parents: 0, teachers: 0 }, inapp: 0, alreadySent: 0, errorSamples: [],
   email: { sent: 0, failed: 0, noAddress: 0, off: false }, push: { sent: 0, failed: 0, noDevice: 0, off: false },
 };
 
@@ -197,6 +199,10 @@ export async function runReminders(opts: RunOptions): Promise<RunResult> {
   }
 
   const log: { log_date: string; trigger: string; audience: string; user_id: string; channel: string; status: string; error: string | null }[] = [];
+  const sample = (label: string, e: unknown) => {
+    const m = `${label}: ${short(e)}`;
+    if (result.errorSamples.length < 3 && !result.errorSamples.includes(m)) result.errorSamples.push(m);
+  };
   const add = (t: Target, channel: string, status: string, error: string | null = null) => log.push({ log_date: today, trigger: opts.trigger, audience: t.audience, user_id: t.userId, channel, status, error });
 
   for (const t of list) {
@@ -210,7 +216,7 @@ export async function runReminders(opts: RunOptions): Promise<RunResult> {
       if (!to) { result.email.noAddress += 1; add(t, "email", "skipped", "Tidak ada alamat email"); }
       else {
         try { await sendEmail(to, school, t.title, t.body, t.link || base || "/"); result.email.sent += 1; add(t, "email", "sent"); }
-        catch (e) { result.email.failed += 1; add(t, "email", "failed", short(e)); }
+        catch (e) { result.email.failed += 1; add(t, "email", "failed", short(e)); sample("Email", e); }
       }
     }
 
@@ -224,7 +230,7 @@ export async function runReminders(opts: RunOptions): Promise<RunResult> {
           try {
             const r = await sendPush(s, t.title, t.body, t.audience === "parents" ? "/parent/dashboard" : "/attendance/class");
             if (r === "gone") await admin.from("push_subscriptions").delete().eq("id", s.id); else any = true;
-          } catch (e) { result.push.failed += 1; add(t, "push", "failed", short(e)); }
+          } catch (e) { result.push.failed += 1; add(t, "push", "failed", short(e)); sample("Push", e); }
         }
         if (any) { result.push.sent += 1; add(t, "push", "sent"); }
       }

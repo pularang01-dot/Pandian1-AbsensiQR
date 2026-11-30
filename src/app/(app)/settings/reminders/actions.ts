@@ -61,7 +61,8 @@ function describeRun(r: RunResult): string {
     r.email.off ? "email: tidak aktif atau belum dikonfigurasi" : `email: ${r.email.sent} terkirim${r.email.failed ? `, ${r.email.failed} gagal` : ""}${r.email.noAddress ? `, ${r.email.noAddress} tanpa alamat` : ""}`,
     r.push.off ? "push: tidak aktif atau belum dikonfigurasi" : `push: ${r.push.sent} terkirim${r.push.failed ? `, ${r.push.failed} gagal` : ""}${r.push.noDevice ? `, ${r.push.noDevice} belum mengaktifkan` : ""}`,
   ];
-  return `${parts.join(". ")}.`;
+  const errs = r.errorSamples?.length ? ` Penyebab: ${r.errorSamples.join(" | ")}` : "";
+  return `${parts.join(". ")}.${errs}`;
 }
 
 /** Kirim sekarang (manual). Tetap tunduk pada saklar utama "Pengingat aktif". */
