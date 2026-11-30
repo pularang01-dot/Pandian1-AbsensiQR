@@ -74,7 +74,7 @@ export default async function RemindersPage() {
           <fieldset className="space-y-3 rounded-lg border border-line p-4">
             <legend className="px-1 text-sm font-medium">Saklar</legend>
             <Check name="enabled" label="Pengingat aktif" hint="Saklar utama. Bila dimatikan, tidak ada pengingat yang dikirim, baik otomatis maupun manual." checked={on("reminders.enabled")} />
-            <Check name="auto" label="Kirim otomatis setiap hari sekolah" hint="Berjalan sekitar pukul 09.00 WIB pada hari Senin sampai Jumat, dan dilewati bila hari itu libur. Setiap penerima hanya dikirimi sekali sehari. Pengiriman manual tetap bisa kapan saja." checked={on("reminders.auto")} />
+            <Check name="auto" label="Kirim otomatis setiap hari sekolah" hint="Berjalan sekitar pukul 09.00 WIB pada hari Senin sampai Sabtu, dan dilewati bila hari itu libur. Setiap penerima hanya dikirimi sekali sehari. Pengiriman manual tetap bisa kapan saja." checked={on("reminders.auto")} />
           </fieldset>
           <fieldset className="space-y-3 rounded-lg border border-line p-4">
             <legend className="px-1 text-sm font-medium">Dikirim lewat</legend>
